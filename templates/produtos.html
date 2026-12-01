@@ -9,6 +9,7 @@
     <title>Cardápio | Restaurante Japonês</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
@@ -46,6 +47,11 @@
 
             <a href="/cadastrar_produto" class="btn waves-effect waves-light botao-cadastrar">
                 + Cadastrar produto
+            </a>
+
+            <a href="/exportar_produtos_pdf" class="btn waves-effect waves-light botao-cadastrar">
+                <i class="material-icons left">picture_as_pdf</i>
+                Exportar PDF
             </a>
 
         </section>
