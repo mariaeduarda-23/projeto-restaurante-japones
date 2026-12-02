@@ -8,16 +8,13 @@
 
     <title>Restaurante Japonês</title>
 
-    <!-- Materialize CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
 
-    <!-- CSS personalizado -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-    <!-- CABEÇALHO -->
     <header class="topo-japones">
 
         <div class="logo-japones">
@@ -26,15 +23,39 @@
             <p>Uma experiência especial da culinária oriental</p>
         </div>
 
-        <!-- NAVBAR MATERIALIZE -->
         <nav class="nav-japones">
             <div class="nav-wrapper container">
+
                 <ul class="center">
+
                     <li><a href="/">Início</a></li>
-                    <li><a href="/clientes">Clientes</a></li>
-                    <li><a href="/produtos">Cardápio</a></li>
-                    <li><a href="/pedidos">Pedidos</a></li>
+
+                    {% if session.get('usuario_tipo') == 'funcionario' %}
+
+                        <li><a href="/clientes">Clientes</a></li>
+                        <li><a href="/produtos">Produtos</a></li>
+                        <li><a href="/pedidos">Pedidos</a></li>
+
+                    {% elif session.get('usuario_tipo') == 'cliente' %}
+
+                        <li><a href="/sobre">Sobre</a></li>
+                        <li><a href="/cardapio">Cardápio</a></li>
+
+                    {% else %}
+
+                        <li><a href="/sobre">Sobre</a></li>
+                        <li><a href="/cardapio">Cardápio</a></li>
+                        <li><a href="/login">Entrar</a></li>
+                        <li><a href="/cadastro">Criar conta</a></li>
+
+                    {% endif %}
+
+                    {% if session.get('usuario_tipo') %}
+                        <li><a href="/logout">Sair</a></li>
+                    {% endif %}
+
                 </ul>
+
             </div>
         </nav>
 
@@ -42,7 +63,6 @@
 
     <main class="inicio-japones container">
 
-        <!-- BANNER -->
         <section class="banner-materialize row">
 
             <div class="texto-banner col s12 m7">
@@ -56,7 +76,7 @@
                     qualidade e os melhores sabores da culinária japonesa.
                 </p>
 
-                <a href="/produtos" class="btn waves-effect waves-light botao-banner">
+                <a href="/cardapio" class="btn waves-effect waves-light botao-banner">
                     Conheça nosso cardápio
                 </a>
 
@@ -70,51 +90,46 @@
 
         </section>
 
-        <!-- ÁREA DE GERENCIAMENTO -->
+        {% if session.get('usuario_tipo') == 'funcionario' %}
+
         <section class="area-menu">
 
             <h2>Área de gerenciamento</h2>
 
-            <p>Escolha o que deseja acessar:</p>
+            <p>Bem-vindo, {{ session.get('usuario_nome') }}!</p>
 
             <div class="row">
 
-                <!-- CARD CLIENTES -->
                 <div class="col s12 m4">
                     <div class="card">
                         <div class="card-content">
                             <span class="card-title">01 - Clientes</span>
                             <p>Consulte e gerencie os clientes cadastrados.</p>
                         </div>
-
                         <div class="card-action">
                             <a href="/clientes">Acessar clientes</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- CARD PRODUTOS -->
                 <div class="col s12 m4">
                     <div class="card">
                         <div class="card-content">
                             <span class="card-title">02 - Produtos</span>
                             <p>Visualize e organize os produtos do cardápio.</p>
                         </div>
-
                         <div class="card-action">
-                            <a href="/produtos">Acessar cardápio</a>
+                            <a href="/produtos">Acessar produtos</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- CARD PEDIDOS -->
                 <div class="col s12 m4">
                     <div class="card">
                         <div class="card-content">
                             <span class="card-title">03 - Pedidos</span>
                             <p>Consulte e gerencie os pedidos realizados.</p>
                         </div>
-
                         <div class="card-action">
                             <a href="/pedidos">Acessar pedidos</a>
                         </div>
@@ -125,9 +140,46 @@
 
         </section>
 
+        {% elif session.get('usuario_tipo') == 'cliente' %}
+
+        <section class="area-menu">
+
+            <h2>Bem-vindo, {{ session.get('usuario_nome') }}!</h2>
+
+            <p>Confira nossos pratos e sabores especiais.</p>
+
+            <a href="/cardapio" class="btn waves-effect waves-light">
+                Ver cardápio
+            </a>
+
+            <a href="/exportar_produtos_pdf" class="btn waves-effect waves-light">
+                Exportar cardápio em PDF
+            </a>
+
+        </section>
+
+        {% else %}
+
+        <section class="area-menu center-align">
+
+            <h2>Conheça nosso restaurante!</h2>
+
+            <p>Entre na sua conta ou cadastre-se para aproveitar nosso cardápio.</p>
+
+            <a href="/login" class="btn waves-effect waves-light">
+                Entrar
+            </a>
+
+            <a href="/cadastro" class="btn waves-effect waves-light">
+                Criar conta
+            </a>
+
+        </section>
+
+        {% endif %}
+
     </main>
 
-    <!-- RODAPÉ -->
     <footer class="rodape-japones">
         <p>和 — Restaurante Japonês — 伝統と味</p>
     </footer>

@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cardápio | Restaurante Japonês</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="topo-japones">
+
+        <div class="logo-japones">
+            <span class="simbolo">和</span>
+            <h1>Nosso Cardápio</h1>
+            <p>Sabores e tradições do Japão</p>
+        </div>
+
+        <nav class="nav-japones">
+            <div class="nav-wrapper container">
+                <ul class="center">
+                    <li><a href="{{ url_for('inicio') }}">Início</a></li>
+                    <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
+                    <li><a href="{{ url_for('cardapio') }}">Cardápio</a></li>
+                    <li><a href="{{ url_for('logout') }}">Sair</a></li>
+                </ul>
+            </div>
+        </nav>
+
+    </header>
+
+    <main class="pagina-cardapio container">
+
+        <section class="titulo-cardapio">
+
+            <span>日本料理</span>
+
+            <h2>Conheça nossos produtos</h2>
+
+            <p>Confira nossos sabores, ingredientes e preços.</p>
+
+            <a href="{{ url_for('exportar_produtos_pdf') }}"
+               class="btn waves-effect waves-light botao-cadastrar">
+                <i class="material-icons left">picture_as_pdf</i>
+                Baixar cardápio em PDF
+            </a>
+
+        </section>
+
+        {% if produtos %}
+
+            <div class="row">
+
+                {% for produto in produtos %}
+
+                    <div class="col s12 m6 l4">
+
+                        <div class="card">
+
+                            <div class="card-image">
+
+                                {% if produto[1] == "Sushi de Salmão" %}
+                                    <img src="{{ url_for('static', filename='img/sushi_salmao.png') }}" alt="Sushi de Salmão">
+
+                                {% elif produto[1] == "Sushi de Atum" %}
+                                    <img src="{{ url_for('static', filename='img/sushi_atum.png') }}" alt="Sushi de Atum">
+
+                                {% elif produto[1] == "Temaki de Salmão" %}
+                                    <img src="{{ url_for('static', filename='img/temaki_salmao.png') }}" alt="Temaki de Salmão">
+
+                                {% elif produto[1] == "Temaki de Atum" %}
+                                    <img src="{{ url_for('static', filename='img/temaki_atum.png') }}" alt="Temaki de Atum">
+
+                                {% elif produto[1] == "Yakisoba" %}
+                                    <img src="{{ url_for('static', filename='img/yakisoba.png') }}" alt="Yakisoba">
+
+                                {% elif produto[1] == "Guioza" %}
+                                    <img src="{{ url_for('static', filename='img/guioza.png') }}" alt="Guioza">
+
+                                {% elif produto[1] == "Sushi Doce" %}
+                                    <img src="{{ url_for('static', filename='img/sushi_doce.png') }}" alt="Sushi Doce">
+
+                                {% elif produto[1] == "Refrigerante" %}
+                                    <img src="{{ url_for('static', filename='img/refrigerante.png') }}" alt="Refrigerante">
+
+                                {% elif produto[1] == "Água" %}
+                                    <img src="{{ url_for('static', filename='img/agua.png') }}" alt="Água">
+
+                                {% else %}
+                                    <div class="produto-decoracao">和</div>
+                                {% endif %}
+
+                            </div>
+
+                            <div class="card-content center-align">
+
+                                <span class="card-title">{{ produto[1] }}</span>
+
+                                <p>{{ produto[2] }}</p>
+
+                                <h5>
+                                    R$ {{ "%.2f"|format(produto[3]) }}
+                                </h5>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p class="sem-produtos">Nenhum produto disponível no momento.</p>
+
+        {% endif %}
+
+    </main>
+
+    <footer class="rodape-japones">
+        <p>和 — Restaurante Japonês — 伝統と味</p>
+    </footer>
+
+</body>
+</html>

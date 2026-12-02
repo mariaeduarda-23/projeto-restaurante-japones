@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sobre | Restaurante Japonês</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="topo-japones">
+
+        <div class="logo-japones">
+            <span class="simbolo">和</span>
+            <h1>Sobre Nós</h1>
+            <p>Tradição e sabor em cada detalhe</p>
+        </div>
+
+        <nav class="nav-japones">
+            <div class="nav-wrapper container">
+                <ul class="center">
+                    <li><a href="{{ url_for('inicio') }}">Início</a></li>
+                    <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
+                    <li><a href="{{ url_for('cardapio') }}">Cardápio</a></li>
+                    <li><a href="{{ url_for('logout') }}">Sair</a></li>
+                </ul>
+            </div>
+        </nav>
+
+    </header>
+
+    <main class="container pagina-cardapio">
+
+        <section class="titulo-cardapio">
+
+            <span>日本料理</span>
+
+            <h2>Nossa História</h2>
+
+            <p>
+                Uma experiência inspirada na cultura e na culinária japonesa.
+            </p>
+
+        </section>
+
+        <div class="card-panel center-align">
+
+            <h4>和 Restaurante Japonês</h4>
+
+            <p>
+                Nosso restaurante nasceu da paixão pela culinária japonesa
+                e pelo desejo de compartilhar seus sabores e tradições.
+            </p>
+
+            <p>
+                Trabalhamos para oferecer uma experiência especial,
+                com um cardápio variado que reúne pratos tradicionais,
+                ingredientes selecionados e muito carinho em cada preparo.
+            </p>
+
+            <p>
+                Nosso objetivo é proporcionar momentos agradáveis,
+                valorizando a cultura japonesa e a qualidade de nossos produtos.
+            </p>
+
+            <h5>伝統と味</h5>
+
+            <p>Tradição e sabor em cada refeição!</p>
+
+            <a href="{{ url_for('cardapio') }}"
+               class="btn waves-effect waves-light botao-cadastrar">
+                Conheça nosso cardápio
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="rodape-japones">
+        <p>和 — Restaurante Japonês — 伝統と味</p>
+    </footer>
+
+</body>
+</html>

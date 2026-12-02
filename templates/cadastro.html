@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Criar Conta | Restaurante Japonês</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="center-align" style="margin-top: 50px;">
+
+            <h4>和 Restaurante Japonês</h4>
+
+            <h5>Crie sua conta</h5>
+
+            <p>Cadastre-se para conhecer nosso cardápio.</p>
+
+        </div>
+
+        <div class="row">
+            <div class="col s12 m8 l6 offset-m2 offset-l3">
+
+                <div class="card">
+                    <div class="card-content">
+
+                        <form method="POST">
+
+                            <div class="input-field">
+                                <i class="material-icons prefix">person</i>
+                                <input type="text" name="nome" id="nome" required>
+                                <label for="nome">Nome completo</label>
+                            </div>
+
+                            <div class="input-field">
+                                <i class="material-icons prefix">email</i>
+                                <input type="email" name="email" id="email" required>
+                                <label for="email">E-mail</label>
+                            </div>
+
+                            <div class="input-field">
+                                <i class="material-icons prefix">lock</i>
+                                <input type="password" name="senha" id="senha" minlength="8" required>
+                                <label for="senha">Senha (mínimo 8 caracteres)</label>
+                            </div>
+
+                            <div class="input-field">
+                                <i class="material-icons prefix">lock_outline</i>
+                                <input type="password" name="confirmar_senha" id="confirmar_senha" minlength="8" required>
+                                <label for="confirmar_senha">Confirmar senha</label>
+                            </div>
+
+                            <button type="submit" class="btn waves-effect waves-light">
+                                Criar conta
+                                <i class="material-icons right">person_add</i>
+                            </button>
+
+                        </form>
+
+                        <div class="center-align" style="margin-top: 25px;">
+                            <p>Já possui uma conta?</p>
+
+                            <a href="{{ url_for('login') }}">
+                                Fazer login
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

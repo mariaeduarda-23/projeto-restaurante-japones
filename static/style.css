@@ -1521,3 +1521,106 @@
     border-radius: 10px;
     border: 2px solid #d5a454;
 }
+
+
+/* =====================================
+   CARDÁPIO DOS CLIENTES - NOVO VISUAL
+===================================== */
+
+.pagina-cardapio .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.pagina-cardapio .row .col {
+    display: flex;
+    margin-bottom: 25px;
+}
+
+.pagina-cardapio .card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: #fffaf6;
+    border: 1px solid #d5a454;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(90, 60, 20, 0.10);
+    transition: 0.3s;
+}
+
+.pagina-cardapio .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px rgba(90, 60, 20, 0.18);
+}
+
+.pagina-cardapio .card-image {
+    height: 230px;
+    overflow: hidden;
+    background-color: #f5eee7;
+}
+
+.pagina-cardapio .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pagina-cardapio .card-content {
+    flex: 1;
+    padding: 25px 18px;
+    text-align: center;
+}
+
+.pagina-cardapio .card-content .card-title {
+    color: #a4701f !important;
+    font-size: 22px !important;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.pagina-cardapio .card-content p {
+    color: #80613c;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.pagina-cardapio .card-content h5 {
+    color: #a4701f;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 15px 0 0;
+}
+
+.pagina-cardapio .produto-decoracao {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    font-size: 55px;
+}
+
+.pagina-cardapio .botao-cadastrar {
+    background-color: #a4701f !important;
+    color: white !important;
+    border-radius: 8px;
+    padding: 0 22px;
+    font-weight: bold;
+    text-transform: none;
+}
+
+.pagina-cardapio .botao-cadastrar:hover {
+    background-color: #d5a454 !important;
+}
+
+@media (max-width: 600px) {
+    .pagina-cardapio .card-image {
+        height: 210px;
+    }
+
+    .pagina-cardapio .card-content .card-title {
+        font-size: 20px !important;
+    }
+}

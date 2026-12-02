@@ -47,6 +47,19 @@ def criar_tabelas():
         )
     """)
 
+    # TABELA DE USUÁRIOS
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS usuarios (
+            id SERIAL PRIMARY KEY,
+            nome TEXT NOT NULL,
+            email TEXT NOT NULL UNIQUE,
+            senha TEXT NOT NULL,
+            tipo TEXT NOT NULL CHECK (
+                tipo IN ('cliente', 'funcionario')
+            )
+        )
+    """)
+
     conexao.commit()
     cursor.close()
     conexao.close()

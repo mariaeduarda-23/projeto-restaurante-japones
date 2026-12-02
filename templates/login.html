@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Restaurante Japonês</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="center-align" style="margin-top: 50px;">
+
+            <h4>和 Restaurante Japonês</h4>
+
+            <h5>Entrar na minha conta</h5>
+
+            <p>Faça login para acessar o restaurante.</p>
+
+        </div>
+
+        <div class="row">
+            <div class="col s12 m8 l6 offset-m2 offset-l3">
+
+                <div class="card">
+                    <div class="card-content">
+
+                        <form method="POST">
+
+                            <div class="input-field">
+                                <i class="material-icons prefix">email</i>
+                                <input type="email" name="email" id="email" required>
+                                <label for="email">E-mail</label>
+                            </div>
+
+                            <div class="input-field">
+                                <i class="material-icons prefix">lock</i>
+                                <input type="password" name="senha" id="senha" required>
+                                <label for="senha">Senha</label>
+                            </div>
+
+                            <button type="submit" class="btn waves-effect waves-light">
+                                Entrar
+                                <i class="material-icons right">login</i>
+                            </button>
+
+                        </form>
+
+                        <div class="center-align" style="margin-top: 25px;">
+                            <p>Ainda não tem uma conta?</p>
+
+                            <a href="{{ url_for('cadastro') }}">
+                                Criar minha conta
+                            </a>
+                        </div>
+
+                        <div class="center-align" style="margin-top: 15px;">
+                            <a href="{{ url_for('inicio') }}">
+                                Voltar para o início
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
